@@ -2,7 +2,7 @@
 
 ## 1.1.0
 
-For SPT 5.0. If you're on 4.1, stay on 1.0.0.
+For SPT 5.0.
 
 - Quests you've pinned on Character > Tasks get a white light, at the trader too
 - In raid, quests you can work on on that map get a teal light

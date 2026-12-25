@@ -12,6 +12,8 @@ Puts a light round the quests that matter in your quest list, so you can see wha
 
 Some quests are more than one of these, so they get a light for each. It stops at three by default, and if there's more than that it goes by the order above.
 
+On SPT 4.1 you only get red, gold and blue. The other colours are 5.0 only.
+
 ![Tasks screen with Quest Glow](imageExamples/tasks.webp)
 
 *Character > Tasks. The two at the top are pinned. The "Modded Test" quests are ones I made to test the green light.*
@@ -36,19 +38,19 @@ You also need level 40, loyalty level 4 with every trader and 3 rep with Fence. 
 
 ## Install
 
-For SPT 5.0. If you're on 4.1, use 1.0.0.
+There's a version for SPT 4.1 and one for 5.0, so grab the one that matches yours.
 
 Extract the zip into your SPT folder. The client part goes in `BepInEx\plugins\QuestGlow` and the server part in `SPT_Runtime\user\mods\QuestGlow`. To remove it, delete both folders.
 
 The server part reads the quests from your server, so if a mod adds or changes quests it picks that up. You can run it without, but then it uses a built-in list, nothing gets a green light and teal misses some quests that are on more than one map.
 
-I haven't tested it with Fika on 5.0 yet. If you want to try it, don't put the client part on the headless.
+It works with Fika on 4.1, I haven't tested it on 5.0 yet. Don't put the client part on the headless.
 
 ## Settings
 
-Press F12 in game and look for Fums-QuestGlow. You can turn off any colour you don't want, pick your own, and change how many lights a quest can have (1 to 4). Speed, length, thickness and glow are in there too. You don't need to restart.
+Press F12 in game and look for Fums-QuestGlow. You can turn off any colour you don't want, and pick your own. On 5.0 you can also change how many lights a quest can have (1 to 4). Speed, length, thickness and glow are in there too. You don't need to restart.
 
-Colours are hex codes like `#FFC740`. Add two more digits if you want it see-through (`#FFC740CC`).
+On 5.0 the colours are hex codes like `#FFC740`. Add two more digits if you want it see-through (`#FFC740CC`).
 
 ## Issues
 
