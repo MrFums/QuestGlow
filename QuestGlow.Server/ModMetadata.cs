@@ -4,7 +4,7 @@ namespace QuestGlow.Server;
 
 public record ModMetadata : IModMetadata
 {
-    public string ModGuid { get; init; } = "com.fums.questglow.server";
+    public string ModGuid { get; init; } = "com.fums.questglow";
     public string Name { get; init; } = "Quest Glow";
     public string Author { get; init; } = "Fums";
     public List<string>? Contributors { get; init; }
