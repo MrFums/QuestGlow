@@ -24,7 +24,7 @@ namespace QuestGlow
     {
         public const string Guid = "com.fums.questglow";
         public const string Name = "Fums-QuestGlow";
-        public const string Version = "2.0.0";
+        public const string Version = "1.1.0";
 
         internal static new ManualLogSource Log;
 

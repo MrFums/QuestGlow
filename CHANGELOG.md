@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0
+## 1.1.0
 
 For SPT 5.0. If you're on 4.1, stay on 1.0.0.
 
