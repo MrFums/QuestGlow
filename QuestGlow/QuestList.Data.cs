@@ -3,16 +3,16 @@ namespace QuestGlow
     // The built-in list, used until Quest Glow's server part answers, or when it isn't installed.
     // Worked out from SPT 5.0's quest data the same way the server part does it: every quest on the
     // way to the Collector (Kappa) and to Knock-Knock (Lightkeeper), then the quests that lock each
-    // other out, then event quests. K = Kappa, L = Lightkeeper, X = lock-out, E = event. Grouped by the
+    // other out, then event quests. C = Collector, L = Lightkeeper, X = lock-out, E = event. Grouped by the
     // trader who gives the quest. A quest can be in more than one part, its flags are added together.
     internal static partial class QuestList
     {
         private static readonly (string Id, Need Need)[] Entries =
         {
             // Skier
-            ("5979f9ba86f7740f6c3fe9f2", K),     // Chemical - Part 1
-            ("597a0b2986f77426d66c0633", K),     // Chemical - Part 2
-            ("597a0e5786f77426d66c0636", K),     // Chemical - Part 3
+            ("5979f9ba86f7740f6c3fe9f2", C),     // Chemical - Part 1
+            ("597a0b2986f77426d66c0633", C),     // Chemical - Part 2
+            ("597a0e5786f77426d66c0636", C),     // Chemical - Part 3
 
             // Mechanic
             ("625d6ffcaa168e51321d69d7", L),     // Assessment - Part 1
@@ -22,20 +22,20 @@ namespace QuestGlow
             ("625d7005a4eb80027c4f2e09", L),     // Knock-Knock
             ("625d6ff5ddc94657c21a1625", L),     // Network Provider - Part 1
             ("625d6ffaf7308432be1d44c5", L),     // Network Provider - Part 2
-            ("5c0bde0986f77479cf22c2f8", K),     // Shooter Born in Heaven
+            ("5c0bde0986f77479cf22c2f8", C),     // Shooter Born in Heaven
 
             // Ragman
-            ("5ae4495086f77443c122bc40", K),     // Sew it Good - Part 1
-            ("5ae4497b86f7744cf402ed00", K),     // Sew it Good - Part 2
+            ("5ae4495086f77443c122bc40", C),     // Sew it Good - Part 1
+            ("5ae4497b86f7744cf402ed00", C),     // Sew it Good - Part 2
 
             // Jaeger
-            ("5bc4776586f774512d07cf05", K),     // The Tarkov Shooter - Part 1
-            ("5bc479e586f7747f376c7da3", K),     // The Tarkov Shooter - Part 2
-            ("5bc47dbf86f7741ee74e93b9", K),     // The Tarkov Shooter - Part 3
-            ("5bc480a686f7741af0342e29", K),     // The Tarkov Shooter - Part 4
+            ("5bc4776586f774512d07cf05", C),     // The Tarkov Shooter - Part 1
+            ("5bc479e586f7747f376c7da3", C),     // The Tarkov Shooter - Part 2
+            ("5bc47dbf86f7741ee74e93b9", C),     // The Tarkov Shooter - Part 3
+            ("5bc480a686f7741af0342e29", C),     // The Tarkov Shooter - Part 4
 
             // Fence
-            ("5c51aac186f77432ea65c552", K),     // Collector
+            ("5c51aac186f77432ea65c552", C),     // Collector
 
             // Lock-outs: starting or completing one quest of a group fails the others for good
             // (the Fail conditions in SPT's quests.json; a quest that only fails when another fails

@@ -168,7 +168,7 @@ namespace QuestGlow
             if (!Plugin.Enabled.Value)
                 return 0;
 
-            bool kappa = Is(Need.Kappa) && Plugin.ShowKappa.Value;
+            bool kappa = Is(Need.Collector) && Plugin.ShowKappa.Value;
             bool lightkeeper = Is(Need.Lightkeeper) && Plugin.ShowLightkeeper.Value;
 
             if (kappa && lightkeeper)

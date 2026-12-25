@@ -12,7 +12,7 @@ namespace QuestGlow
     internal enum Need
     {
         None = 0,
-        Kappa = 1,
+        Collector = 1,
         Lightkeeper = 2,
         Lockout = 4,
         Event = 8,
@@ -25,7 +25,7 @@ namespace QuestGlow
     internal static partial class QuestList
     {
         // short names so the table in QuestList.Data.cs stays readable
-        private const Need K = Need.Kappa;
+        private const Need C = Need.Collector;
         private const Need L = Need.Lightkeeper;
         private const Need X = Need.Lockout;
         private const Need E = Need.Event;
@@ -59,7 +59,7 @@ namespace QuestGlow
             var table = new Dictionary<string, Need>(Entries.Length);
             foreach (var entry in Entries)
             {
-                // a quest listed twice (needed for Kappa and a lock-out) gets both flags
+                // a quest listed twice (needed for the Collector and a lock-out) gets both flags
                 table.TryGetValue(entry.Id, out var need);
                 table[entry.Id] = need | entry.Need;
             }
