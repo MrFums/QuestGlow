@@ -53,5 +53,3 @@ Colours are hex codes like `#FFC740`. Add two more digits if you want it see-thr
 ## Issues
 
 Post in my thread "fums mods" in mods-development on the SPT Pub Discord ([link](https://discord.com/channels/875684761291599922/1562201063535415536)), or on [GitHub](https://github.com/MrFums/QuestGlow/issues).
-
-**Disclaimer:** I used Claude to help with the code review, checking the quest list against SPT's data, and the docs.
