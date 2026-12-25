@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
-using SPT.Common.Http;
+using SPTushonka.Common.Http;
 
 namespace QuestGlow
 {
@@ -14,7 +14,12 @@ namespace QuestGlow
         None = 0,
         Kappa = 1,
         Lightkeeper = 2,
-        Lockout = 4
+        Lockout = 4,
+        Event = 8,
+        Modded = 16,
+        // these two are worked out by the client, the server never sends them
+        Pinned = 32,
+        ThisMap = 64
     }
 
     internal static partial class QuestList
@@ -23,6 +28,7 @@ namespace QuestGlow
         private const Need K = Need.Kappa;
         private const Need L = Need.Lightkeeper;
         private const Need X = Need.Lockout;
+        private const Need E = Need.Event;
 
         // Quest Glow's server part. It works the list out from the server's own quest data, so quests
         // and requirements changed by other mods are right. The game only sends the client the quests
@@ -33,8 +39,15 @@ namespace QuestGlow
         private const int MaxTries = 3;
         private static readonly TimeSpan RetryAfter = TimeSpan.FromMinutes(1);
 
+        private sealed class Answer
+        {
+            public Dictionary<string, int> flags { get; set; }
+            public Dictionary<string, string[]> maps { get; set; }
+        }
+
         // The built-in table, replaced whole by the server's answer so a reader never sees a half-built one.
         private static volatile Dictionary<string, Need> _lookup;
+        private static volatile Dictionary<string, string[]> _maps = new Dictionary<string, string[]>();
         private static volatile bool _fromServer;
         private static int _fetching;
         private static int _tries;
@@ -64,6 +77,12 @@ namespace QuestGlow
             return _lookup.TryGetValue(questId, out var need) ? need : Need.None;
         }
 
+        // The maps a quest's objectives name, or null. Only known with the server part.
+        public static string[] Maps(string questId)
+        {
+            return questId != null && _maps.TryGetValue(questId, out var maps) ? maps : null;
+        }
+
         // Asks the server in the background, so the quest screen never waits on it.
         public static void Fetch()
         {
@@ -78,13 +97,17 @@ namespace QuestGlow
             {
                 try
                 {
-                    var flags = JsonConvert.DeserializeObject<Dictionary<string, int>>(RequestHandler.GetJson(Route));
-                    if (flags == null || flags.Count == 0)
+                    var answer = JsonSerializer.Deserialize<Answer>(RequestHandler.GetJson(Route));
+                    if (answer?.flags == null || answer.flags.Count == 0)
                         throw new InvalidOperationException("empty answer");
 
-                    _lookup = flags.ToDictionary(pair => pair.Key, pair => (Need)pair.Value);
+                    var lookup = answer.flags.ToDictionary(pair => pair.Key, pair => (Need)pair.Value);
+                    _maps = answer.maps ?? new Dictionary<string, string[]>();
+                    _lookup = lookup;
                     _fromServer = true;
-                    Plugin.Log.LogInfo($"Using the server's quest data ({flags.Count} quests marked).");
+                    Plugin.Log.LogInfo($"Using the server's quest data ({lookup.Count} quests marked, "
+                        + $"{lookup.Values.Count(need => (need & Need.Event) != 0)} event, "
+                        + $"{lookup.Values.Count(need => (need & Need.Modded) != 0)} modded).");
                 }
                 catch (Exception e)
                 {

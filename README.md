@@ -1,30 +1,57 @@
 # Quest Glow
 
-See which quests matter, right in your quest list. A glowing light runs round the edge of the quest:
+Puts a light round the quests that matter in your quest list, so you can see what's worth doing without opening every one. The colour tells you why it's lit.
 
-- 🟡 **Gold**: needed for Kappa
-- 🔵 **Blue**: needed for Lightkeeper
-- 🔴 **Red**: lock-out. Finish its rival quest and this one fails for good
+- White: you pinned it
+- Red: lock-out. Start or finish its rival quest and you can't do this one anymore
+- Teal: you can work on it on the map you're in (only shows in raid)
+- Purple: event quest, like Halloween or Scourge
+- Gold: needed for Kappa
+- Blue: needed for Lightkeeper
+- Green: added by a mod
 
-A quest that is more than one gets more than one light.
+Some quests are more than one of these, so they get a light for each. It stops at three by default, and if there's more than that it goes by the order above.
 
-![Trader tasks](imageExamples/trader-tasks.gif)
+![Tasks screen with Quest Glow](imageExamples/tasks.webp)
 
-![Character tasks](imageExamples/character-tasks.gif)
+*Character > Tasks. The two at the top are pinned. The "Modded Test" quests are ones I made to test the green light.*
 
-Shows on the trader screen and on Character > Tasks, in raid too. It only draws a marker, nothing about your quests changes.
+![Tasks screen in a Factory raid](imageExamples/tasks-in-raid.webp)
 
-The list is worked out by a small server part from the server's own quest data, so it follows mods that add or change quests. Without the server part it falls back to a built-in list for SPT 4.1.
+*In a Factory raid. Scout is teal because it's on Factory.*
+
+It works at the traders and on Character > Tasks, in raid too. All it does is draw the lights, your quests don't change.
+
+## Pinning quests
+
+Pin a quest on Character > Tasks and it'll be white there and at the trader. It's the game's own pin, to the left of the trader's picture.
+
+![Pinned quest at Prapor](imageExamples/trader.webp)
+
+## Why is there less gold than on 4.1?
+
+Tarkov 1.1 changed the Collector. It used to need nearly every quest, now it's only four quest lines: Chemical, The Tarkov Shooter, Sew it Good and Shooter Born in Heaven.
+
+You also need level 40, loyalty level 4 with every trader and 3 rep with Fence. Those aren't quests, so there's nothing to light up for them.
 
 ## Install
-SPT 4.1.x. Extract the zip into your SPT folder. It puts the client part in `BepInEx\plugins\QuestGlow` and the server part in `SPT_Runtime\user\mods\QuestGlow`. Fika compatible, but don't put the client part on a headless client.
 
-To remove it, delete both folders.
+For SPT 5.0. If you're on 4.1, use 1.0.0.
+
+Extract the zip into your SPT folder. The client part goes in `BepInEx\plugins\QuestGlow` and the server part in `SPT_Runtime\user\mods\QuestGlow`. To remove it, delete both folders.
+
+The server part reads the quests from your server, so if a mod adds or changes quests it picks that up. You can run it without, but then it uses a built-in list, nothing gets a green light and teal misses some quests that are on more than one map.
+
+I haven't tested it with Fika on 5.0 yet. If you want to try it, don't put the client part on the headless.
 
 ## Settings
-Press **F12** in game > Fums-QuestGlow. Turn each colour on or off, pick your own colours, and change the speed, length, thickness and glow. Changes show straight away.
 
-## Reporting issues
-Please report issues in my Discord thread on the SPT server [here](https://discord.com/channels/875684761291599922/1562201063535415536), in this mods issue section, or on [GitHub issues](https://github.com/MrFums/QuestGlow/issues).
+Press F12 in game and look for Fums-QuestGlow. You can turn off any colour you don't want, pick your own, and change how many lights a quest can have (1 to 4). Speed, length, thickness and glow are in there too. You don't need to restart.
 
-Claude helped with the code review, checking the quest list against SPT's data, and the docs.
+Colours are hex codes like `#FFC740`. Add two more digits if you want it see-through (`#FFC740CC`).
+
+## Issues
+
+Post in my thread "fums mods" in mods-development on the SPT Pub Discord ([link](https://discord.com/channels/875684761291599922/1562201063535415536)), or on [GitHub](https://github.com/MrFums/QuestGlow/issues).
+
+**Disclaimer:** I used Claude to help with the code review, checking the quest list against SPT's data, and the docs.

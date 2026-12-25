@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.0
+
+For SPT 5.0. If you're on 4.1, stay on 1.0.0.
+
+- Quests you've pinned on Character > Tasks get a white light, at the trader too
+- In raid, quests you can work on on that map get a teal light
+- Event quests get a purple light
+- Quests added by a mod get a green light, this needs the server part
+- You can set how many lights a quest can have, it's 3 by default
+- There's a lot less gold now, because Tarkov 1.1 cut the Collector down to four quest lines
+- Red also covers quests that fail when you start a rival, before it was only when you finished one
+- Colours are hex codes now, like `#FFC740`. If you changed yours, you'll need to set them again in F12
+
 ## 1.0.0
 
 First release.

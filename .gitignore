@@ -1,9 +1,18 @@
 # Build output
 bin/
 obj/
+out/
 dist/
 
 # Editor settings
 .vs/
 .vscode/
 *.user
+
+# Local only: this PC's SPT folder, release notes, screenshots and the upload copy
+spt-path.txt
+QuestGlow Files/
+Assets/
+
+# Throwaway test used to check the IL2CPP port, never shipped
+Spike/
